@@ -77,11 +77,19 @@ exports.userLogin = async (req, res) => {
         const userData = user.toObject();
         delete userData.password
 
-        res.status(200).cookie('token', token).json({
+        res.cookie("token", token, {
+            httpOnly: true,  // prevents JS access
+            secure: process.env.NODE_ENV === "production", // true on Render
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax", // needed for cross-site cookies
+            maxAge: 30 * 60 * 1000 // 30 mins
+        });
+
+        res.status(200).json({
             success: true,
-            message: 'User login successfull',
+            message: "User login successful",
             user: userData
-        })
+        });
+
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -92,10 +100,17 @@ exports.userLogin = async (req, res) => {
 
 exports.userLogout = (req, res) => {
     try {
-        res.status(200).clearCookie('token').json({
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+        });
+
+        res.status(200).json({
             success: true,
-            message: 'User logged out successfully'
-        })
+            message: "User logged out successfully"
+        });
+
     } catch (error) {
         res.status(500).json({
             success: false,
