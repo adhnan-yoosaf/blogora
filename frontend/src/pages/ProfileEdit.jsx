@@ -61,7 +61,7 @@ const ProfileEdit = () => {
                                                 <Form.Label htmlFor='profilePhotoInput'>
                                                     <div className='img-container'>
                                                         {!profilePhotoPreview ? <Image src={user?.profilePhoto
-                                                            ? `${process.env.REACT_APP_BASE_URL}/${user?.profilePhoto}`
+                                                            ? user.profilePhoto.url
                                                             : profilePhotoPlaceholder} alt='profile-photo' /> : <Image src={profilePhotoPreview} alt='profile-photo-preview' />}
                                                     </div>
                                                     {!user?.profilePhoto && <IoIosAddCircle />}
