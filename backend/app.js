@@ -11,7 +11,10 @@ const contactMsgRoute = require('./routes/contactMessageRoute')
 const app = express()
 
 app.use(cors({
-    origin: "http://localhost:3000",
+    origin: [
+        "http://localhost:3000",
+        "https://blogora-frontend.onrender.com"
+    ],
     credentials: true
 }))
 
